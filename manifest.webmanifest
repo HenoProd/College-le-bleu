@@ -1,0 +1,14 @@
+{
+  "name": "Collège le Bleu – Bibliothèque numérique",
+  "short_name": "Bibliothèque CLB",
+  "description": "Bibliothèque numérique du Collège le Bleu",
+  "lang": "fr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#092b83",
+  "icons": [
+    {"src": "assets/logo-college-le-bleu.png", "sizes": "any", "type": "image/png", "purpose": "any"}
+  ]
+}

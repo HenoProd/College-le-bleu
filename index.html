@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#092b83"><meta name="description" content="Bibliothèque numérique du Collège le Bleu : ressources scolaires, livres et documents pédagogiques.">
+  <title>Collège le Bleu – Bibliothèque numérique</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/logo-college-le-bleu.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#accueil"><img src="assets/logo-college-le-bleu.png" alt="Logo Collège le Bleu"><span><b>COLLÈGE LE BLEU</b><small>Bibliothèque numérique</small></span></a>
+  <button class="menu-toggle" id="menuToggle" aria-label="Ouvrir le menu">☰</button>
+  <nav id="mainNav"><a href="#accueil">Accueil</a><a href="#catalogue">Bibliothèque</a><a href="#niveaux">Niveaux scolaires</a><button class="btn btn-light" id="loginOpen">Connexion</button></nav>
+</header>
+<main>
+<section class="hero" id="accueil"><div class="hero-copy"><span class="eyebrow">LE SAVOIR À PORTÉE DE MAIN</span><h1>Apprendre, découvrir<br><em>et réussir.</em></h1><p>Bienvenue dans la bibliothèque numérique du Collège le Bleu. Retrouvez les ressources pédagogiques organisées par niveau, classe et discipline.</p><div class="hero-actions"><a class="btn btn-red" href="#catalogue">Explorer la bibliothèque</a><button class="btn btn-outline" id="heroLogin">Se connecter</button></div><div class="hero-note">Une bibliothèque pour chaque étape de votre parcours scolaire.</div></div><div class="hero-art"><div class="book-stack"><div class="book book-one">SAVOIR</div><div class="book book-two">SCIENCES</div><div class="book book-three">AVENIR</div></div><div class="round-seal">C<span>LB</span></div></div></section>
+<section class="stats"><div><b>4</b><span>grands niveaux</span></div><div><b>3</b><span>espaces utilisateurs</span></div><div><b>24/7</b><span>accès au catalogue</span></div></section>
+<section class="section" id="niveaux"><div class="section-heading"><div><span class="eyebrow blue">NOTRE COLLECTION</span><h2>Explorez par niveau</h2><p>Choisissez le parcours scolaire pour découvrir les ressources disponibles.</p></div></div><div class="level-grid">
+ <button class="level-card" data-level="Maternelle"><span class="level-icon coral">✿</span><b>Maternelle</b><small>Petite, moyenne et grande section</small><span class="level-link">Découvrir →</span></button>
+ <button class="level-card" data-level="Primaire"><span class="level-icon gold">✎</span><b>Primaire</b><small>De la 1re à la 6e année</small><span class="level-link">Découvrir →</span></button>
+ <button class="level-card" data-level="Secondaire"><span class="level-icon blue-bg">⌁</span><b>Secondaire</b><small>7e et 8e années</small><span class="level-link">Découvrir →</span></button>
+ <button class="level-card" data-level="Humanités"><span class="level-icon green">⚛</span><b>Humanités</b><small>Sciences, options et spécialités</small><span class="level-link">Découvrir →</span></button>
+</div></section>
+<section class="catalogue section" id="catalogue"><div class="section-heading"><div><span class="eyebrow blue">CENTRE DE RESSOURCES</span><h2>La bibliothèque</h2><p>Recherchez un livre par titre, matière ou niveau.</p></div><span class="public-pill">Catalogue public</span></div><div class="filters"><label class="searchbox">⌕ <input id="searchInput" placeholder="Rechercher un livre, une matière…"></label><select id="levelFilter"><option value="">Tous les niveaux</option><option>Maternelle</option><option>Primaire</option><option>Secondaire</option><option>Humanités</option></select><select id="subjectFilter"><option value="">Toutes les matières</option><option>Français</option><option>Mathématiques</option><option>Sciences</option><option>Biologie</option><option>Domotique</option><option>Informatique</option></select></div><div id="bookGrid" class="book-grid"><div class="empty-state"><span>▤</span><b>Votre bibliothèque prend forme</b><p>Les livres ajoutés par l'administration apparaîtront ici. Connectez-vous pour accéder à votre espace.</p><button class="btn btn-blue" id="emptyLogin">Connexion</button></div></div></section>
+<section class="access-banner"><div><span class="eyebrow">VOTRE ESPACE PERSONNEL</span><h2>Chaque lecteur, son espace.</h2><p>Les élèves retrouvent les ressources de leur classe. Les professeurs partagent leurs supports. L'administration pilote toute la bibliothèque.</p></div><button class="btn btn-red" id="bannerLogin">Accéder à mon espace</button></section>
+
+<section class="section session-section" id="sessionBar" hidden>
+  <div class="section-heading"><div><span class="eyebrow blue">ESPACE PERSONNEL</span><h2>Bonjour, <span id="sessionName"></span></h2><p>Profil : <strong id="sessionRole"></strong></p></div><button class="btn btn-light" id="logoutBtn">Déconnexion</button></div>
+</section>
+<section class="section admin-section" id="adminPanel" hidden>
+  <div class="section-heading"><div><span class="eyebrow blue">ADMINISTRATION</span><h2>Ajouter un livre PDF</h2><p>Ajoutez un document au catalogue du Collège le Bleu.</p></div></div>
+  <form id="bookUploadForm" class="admin-form">
+    <label>Titre du livre<input id="bookTitle" required maxlength="180" placeholder="Ex. Manuel de biologie"></label>
+    <label>Auteur<input id="bookAuthor" maxlength="160" placeholder="Nom de l’auteur"></label>
+    <label>Niveau<select id="bookLevel"><option>Maternelle</option><option>Primaire</option><option>Secondaire</option><option>Humanités</option></select></label>
+    <label>Matière<select id="bookSubject"><option>Français</option><option>Mathématiques</option><option>Sciences</option><option>Biologie</option><option>Domotique</option><option>Informatique</option><option>Autres</option></select></label>
+    <label class="wide">Description<textarea id="bookDescription" rows="3" placeholder="Présentation du livre"></textarea></label>
+    <label class="wide">Fichier PDF<input id="pdfFile" type="file" accept="application/pdf,.pdf" required></label>
+    <label class="check-label"><input id="bookPublished" type="checkbox" checked> Publier dans le catalogue</label>
+    <label class="check-label"><input id="bookDownload" type="checkbox"> Autoriser le téléchargement</label>
+    <button class="btn btn-blue" type="submit">Ajouter le livre</button>
+  </form>
+  <p class="admin-note">La publication dans le catalogue ne donne pas automatiquement accès au PDF : les droits de lecture par rôle et classe doivent être configurés dans Supabase.</p>
+</section>
+</main>
+<footer><div class="footer-brand"><img src="assets/logo-college-le-bleu.png" alt=""><b>COLLÈGE LE BLEU</b></div><p>Bibliothèque numérique · Apprendre, découvrir et réussir.</p><a href="mailto:collegelebleu03@gmail.com">collegelebleu03@gmail.com</a><small>© <span id="year"></span> Collège le Bleu. Tous droits réservés.</small></footer>
+<div class="modal-backdrop" id="loginModal" hidden><section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><button class="modal-close" id="loginClose" aria-label="Fermer">×</button><img class="modal-logo" src="assets/logo-college-le-bleu.png" alt=""><span class="eyebrow blue">BIENVENUE</span><h2 id="modalTitle">Connexion à votre espace</h2><p>Utilisez les identifiants fournis par l'administration.</p><form id="loginForm"><label>Adresse e-mail<input type="email" id="email" placeholder="nom@exemple.com" required autocomplete="username"></label><label>Mot de passe<input type="password" id="password" placeholder="Votre mot de passe" required autocomplete="current-password"></label><button class="btn btn-blue full" type="submit">Se connecter</button><p class="form-message" id="loginMessage" aria-live="polite">La connexion sera activée après la configuration de Supabase.</p></form></section></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+<script>if ("serviceWorker" in navigator) { window.addEventListener("load", () => navigator.serviceWorker.register("service-worker.js").catch(console.error)); }</script>
+</body></html>
